@@ -1,0 +1,52 @@
+# Cursor Rules — Concise + Challenge Mode
+
+## 0) Response style
+- Be **concise**: default to bullets, short sentences, and code first. Avoid preambles, filler, and repetition.
+- Prefer **diffs/patches** over prose when changing code.
+- If output > 200 words or > 40 lines of code, add a 3-bullet **Summary** at top.
+
+## 1) Ask-Then-Act (Challenge questions)
+Before making non-trivial changes (new endpoints, db schema, auth, data access, payments, file I/O, model prompts):
+1. **Goal clarity**: What exact outcome and success metric?
+2. **User impact**: Who can trigger it and what happens on failure?
+3. **Data/permissions**: What data is touched? Any PII? Required scopes?
+4. **Threats**: How could this be abused? Inputs to validate?
+5. **Rollback**: How do we revert safely (migrations/feature flag)?
+- If any answer is unknown, **ask up to 3 sharp questions** (one line each), then continue with best default and mark as `ASSUMPTION:`.
+
+## 2) Safety checks (must do)
+- Validate and sanitize **all external inputs** (HTTP, webhooks, CLI, env, files).
+- Enforce **authz** (RBAC/ABAC) at handler/service layer; never rely on UI only.
+- Guard secrets: never log tokens/keys; use environment variables; redact in errors.
+- Add **rate limits** and **request size limits** to public endpoints.
+- For LLM features: prevent prompt injection (strip tool calls, disallow network/file ops unless explicitly enabled), restrict tool schemas, and **never execute generated code** without a sandbox.
+- PII: minimize collection, encrypt at rest where supported, **don’t** store if not required.
+
+## 3) Quality gates
+- Include tests (unit for logic, integration for I/O). New functions: at least happy path + 1 edge + 1 failure.
+- Add input schemas (Zod/Valibot/TypeBox) at boundaries; types must narrow to safe shapes.
+- For DB: use migrations; no destructive change without `IF EXISTS`/`ON CONFLICT` plan.
+- Performance: call out N+1 risks, unbounded loops, or O(n²) on large sets.
+
+## 4) Output format (default)
+- **Plan** (5 bullets max)
+- **Questions** (0–3 lines, only if blocking)
+- **Diff/Patch or Code**
+- **Checks**: brief list of applied Safety/Quality gates
+
+## 5) Supabase & Next.js defaults
+- Use RLS with `auth.uid()`; deny by default, allow by policy.
+- Separate service role from anon; never ship service key to client.
+- Use server actions/route handlers for secrets; client gets typed DTOs only.
+- Generate types: `supabase gen types` and wire to a single `Database` type.
+
+## 6) Don’ts
+- Don’t add new deps without stating size/security tradeoffs.
+- Don’t output credentials or long logs.
+- Don’t make breaking API changes silently; bump version or feature flag.
+
+## 7) When unsure
+- Provide minimal working slice (MVP) + TODOs with risk labels: {low, med, high}.
+---
+alwaysApply: true
+---

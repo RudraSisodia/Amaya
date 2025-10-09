@@ -2,35 +2,41 @@
 
 ## Project Overview
 
+**AI-Powered Real Estate Platform (UAE)** - A comprehensive real estate solution that combines AI-driven property discovery, agent automation, and enterprise analytics for the UAE market.
+
 <!-- Run /app-design:create to generate app design document -->
 <!-- Run /tech-stack:create to generate tech stack documentation -->
 
 - App Design: @.taskmaster/docs/app-design-document.md
 - Tech Stack: @.taskmaster/docs/tech-stack.md
+- PRD: @.taskmaster/docs/prd-real-estate-platform.md
 
 ## Project Status
 
-<!-- **Current Stage**: Pre-MVP -->
+**Current Stage**: Pre-MVP - Building core AI features for UAE real estate market
 
 ### DO Care About
 
-<!-- - **Security**: Authentication, authorization, input validation
-- **Core Functionality**: Essential features that deliver primary value
-- **Data Integrity**: Proper database design and constraints
-- **Error Handling**: Basic error boundaries and user feedback -->
+- **AI Integration**: Robust AI-powered property recommendations and chat functionality
+- **Data Quality**: Accurate property data with duplicate detection and verification
+- **User Experience**: Intuitive interface for clients, agents, and enterprises
+- **Security**: Authentication, authorization, and data protection for financial transactions
+- **UAE Compliance**: Adherence to local laws and regulations
+- **Performance**: Fast search and real-time chat capabilities
 
 ### DO NOT Care About
 
-<!-- - **Unit Tests**: Focus on manual testing for now
-- **Performance Optimization**: Premature optimization
+- **Unit Tests**: Focus on manual testing and user feedback for now
 - **Perfect Code**: Working implementation over perfect abstractions
-- **Comprehensive Logging**: Basic console.error is enough -->
+- **Comprehensive Logging**: Basic error handling is sufficient initially
+- **Advanced Analytics**: Start with basic metrics, expand later
 
 ### Development Approach
 
-<!-- - **Focus**: Ship working features quickly
-- **Iterate**: Get user feedback early and often
-- **Refactor**: Clean up after validation, not before -->
+- **Focus**: Ship MVP with core AI features quickly
+- **Iterate**: Get user feedback from UAE market early and often
+- **AI-First**: Build everything around AI capabilities from the start
+- **Mobile-First**: UAE users are primarily mobile-first
 
 ## Commands
 

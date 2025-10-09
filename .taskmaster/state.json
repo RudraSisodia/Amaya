@@ -1,6 +1,7 @@
 {
-  "currentTag": "master",
-  "lastSwitched": "2025-06-23T12:52:52.147Z",
+  "currentTag": "core-infrastructure",
+  "lastSwitched": "2024-01-15T10:30:00Z",
   "branchTagMapping": {},
-  "migrationNoticeShown": true
+  "migrationNoticeShown": true,
+  "workingPlan": "AI-Powered Real Estate Platform (UAE) - Building core infrastructure and foundation features for property discovery, agent automation, and enterprise analytics"
 }

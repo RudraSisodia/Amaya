@@ -1,0 +1,73 @@
+---
+description: Supabase CLI and development workflow guidelines
+globs: **/*.json, **/*.md, **/supabase/**/*
+alwaysApply: true
+---
+
+# Supabase Development Rules
+
+## **CLI Usage**
+- **Always use npx** for Supabase CLI commands to avoid global dependencies
+- **Never install Supabase CLI globally** - use `npx supabase` instead
+
+```bash
+# ✅ DO: Use npx for all Supabase commands
+npx supabase start
+npx supabase stop
+npx supabase gen types --local
+
+# ❌ DON'T: Install globally or use without npx
+npm install -g supabase
+supabase start  # Without npx
+```
+
+## **NPM Scripts**
+- **Include Supabase scripts** in package.json using npx
+- **Use consistent naming** with `sb:` prefix
+
+```json
+// ✅ DO: Standard Supabase scripts
+{
+  "scripts": {
+    "sb:start": "npx supabase start",
+    "sb:stop": "npx supabase stop", 
+    "sb:gen:types": "npx supabase gen types --local > types/database.types.ts"
+  }
+}
+```
+
+## **TypeScript Integration**
+- **Generate types** after any schema changes
+- **Import Database type** in all Supabase clients
+- **Use typed clients** for better development experience
+
+```typescript
+// ✅ DO: Typed Supabase client
+import { createClient } from '@supabase/supabase-js'
+import { Database } from '@/types/database.types'
+
+export const supabase = createClient<Database>(
+  process.env.NEXT_PUBLIC_SUPABASE_URL!,
+  process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!
+)
+```
+
+## **Environment Setup**
+- **Use local development URLs** for development
+- **Separate service role** from anon keys
+- **Document environment variables** clearly
+
+```env
+# ✅ DO: Local development setup
+NEXT_PUBLIC_SUPABASE_URL=http://127.0.0.1:54321
+NEXT_PUBLIC_SUPABASE_ANON_KEY=sb_publishable_...
+SUPABASE_SERVICE_ROLE_KEY=sb_secret_...
+```
+
+## **Workflow**
+1. **Start local environment**: `npm run sb:start`
+2. **Access Studio**: http://127.0.0.1:54323
+3. **Make schema changes** in Studio or migrations
+4. **Generate types**: `npm run sb:gen:types`
+5. **Update code** with new types
+6. **Stop when done**: `npm run sb:stop`
