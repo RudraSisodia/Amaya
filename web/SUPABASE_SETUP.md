@@ -18,13 +18,15 @@ SUPABASE_SERVICE_ROLE_KEY=sb_secret_N7UND0UgjKTVK-Uodkm0Hg_xSvEMPvz
 ### For Production
 ```env
 # Supabase Production Configuration
-# Get these values from your Supabase project dashboard
-NEXT_PUBLIC_SUPABASE_URL=your_supabase_project_url
-NEXT_PUBLIC_SUPABASE_ANON_KEY=your_supabase_anon_key
+NEXT_PUBLIC_SUPABASE_URL=https://gjmhxmcgrpomhlnpyjgm.supabase.co
+NEXT_PUBLIC_SUPABASE_ANON_KEY=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImdqbWh4bWNncnBvbWhsbnB5amdtIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjE5ODg2MjEsImV4cCI6MjA3NzU2NDYyMX0.AlMeOmr93vMQ8VQVrkIA9LVwl0rBcpd8eh40ejlBolg
 
 # Optional: Service role key for server-side operations (keep this secret!)
 SUPABASE_SERVICE_ROLE_KEY=your_supabase_service_role_key
 ```
+
+**Your Supabase Project**: https://gjmhxmcgrpomhlnpyjgm.supabase.co
+**Anon Key**: ✅ Configured
 
 ## Getting Your Supabase Credentials
 

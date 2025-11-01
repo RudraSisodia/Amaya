@@ -45,7 +45,7 @@ export const PropertyCard: React.FC<PropertyCardProps> = ({
       <div className="relative h-48 bg-gray-200 rounded-t-lg overflow-hidden">
         {property.images && property.images.length > 0 ? (
           <img
-            src={property.images[0]}
+            src={typeof property.images[0] === 'string' ? property.images[0] : property.images[0]?.url || ''}
             alt={property.title}
             className="w-full h-full object-cover"
           />

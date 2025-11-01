@@ -41,6 +41,12 @@ export default function ComparePage() {
         isVerified: true,
         isActive: true,
         agentId: 'agent1',
+        viewCount: 0,
+        favoriteCount: 0,
+        shareCount: 0,
+        inquiryCount: 0,
+        priceHistory: [],
+        similarProperties: [],
         createdAt: new Date(),
         updatedAt: new Date()
       },
@@ -67,6 +73,12 @@ export default function ComparePage() {
         isVerified: true,
         isActive: true,
         agentId: 'agent2',
+        viewCount: 0,
+        favoriteCount: 0,
+        shareCount: 0,
+        inquiryCount: 0,
+        priceHistory: [],
+        similarProperties: [],
         createdAt: new Date(),
         updatedAt: new Date()
       }

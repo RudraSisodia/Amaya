@@ -46,14 +46,16 @@ export default function LeadsPage() {
         status: 'hot',
         score: 95,
         propertyInterest: {
-          type: 'apartment',
-          budget: 1500000,
-          location: 'Marina',
-          bedrooms: 2,
-          bathrooms: 2
+          type: ['apartment'],
+          budget: { min: 1200000, max: 1800000 },
+          location: ['Marina'],
+          bedrooms: [2],
+          bathrooms: [2]
         },
         lastContact: new Date(Date.now() - 2 * 60 * 60 * 1000), // 2 hours ago
         notes: 'Very interested in Marina properties. Budget flexible.',
+        tags: ['hot-lead', 'marina', 'apartment'],
+        communicationHistory: [],
         agentId: 'agent1',
         createdAt: new Date(Date.now() - 24 * 60 * 60 * 1000), // 1 day ago
         updatedAt: new Date(Date.now() - 2 * 60 * 60 * 1000)
@@ -67,14 +69,16 @@ export default function LeadsPage() {
         status: 'qualified',
         score: 78,
         propertyInterest: {
-          type: 'villa',
-          budget: 2500000,
-          location: 'JVC',
-          bedrooms: 4,
-          bathrooms: 3
+          type: ['villa'],
+          budget: { min: 2200000, max: 2800000 },
+          location: ['JVC'],
+          bedrooms: [4],
+          bathrooms: [3]
         },
         lastContact: new Date(Date.now() - 6 * 60 * 60 * 1000), // 6 hours ago
         notes: 'Looking for family villa with garden. Has pre-approval.',
+        tags: ['qualified', 'villa', 'jvc'],
+        communicationHistory: [],
         agentId: 'agent1',
         createdAt: new Date(Date.now() - 3 * 24 * 60 * 60 * 1000), // 3 days ago
         updatedAt: new Date(Date.now() - 6 * 60 * 60 * 1000)
@@ -88,14 +92,16 @@ export default function LeadsPage() {
         status: 'new',
         score: 65,
         propertyInterest: {
-          type: 'apartment',
-          budget: 800000,
-          location: 'JLT',
-          bedrooms: 1,
-          bathrooms: 1
+          type: ['apartment'],
+          budget: { min: 700000, max: 900000 },
+          location: ['JLT'],
+          bedrooms: [1],
+          bathrooms: [1]
         },
         lastContact: undefined,
         notes: 'First-time buyer. Needs guidance on process.',
+        tags: ['new-lead', 'first-time-buyer'],
+        communicationHistory: [],
         agentId: 'agent1',
         createdAt: new Date(Date.now() - 12 * 60 * 60 * 1000), // 12 hours ago
         updatedAt: new Date(Date.now() - 12 * 60 * 60 * 1000)
@@ -115,7 +121,7 @@ export default function LeadsPage() {
         lead.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
         lead.email.toLowerCase().includes(searchQuery.toLowerCase()) ||
         lead.phone.includes(searchQuery) ||
-        lead.propertyInterest.location.toLowerCase().includes(searchQuery.toLowerCase())
+        lead.propertyInterest.location.some(loc => loc.toLowerCase().includes(searchQuery.toLowerCase()))
       )
     }
 
@@ -291,7 +297,7 @@ export default function LeadsPage() {
                   <option value="all">All Scores</option>
                   <option value="high">High (80+)</option>
                   <option value="medium">Medium (60-79)</option>
-                  <option value="low">Low (<60)</option>
+                  <option value="low">Low (&lt;60)</option>
                 </select>
               </div>
             </div>
@@ -382,9 +388,9 @@ export default function LeadsPage() {
                             </div>
                             
                             <div className="text-sm text-gray-600">
-                              <p><strong>Interest:</strong> {lead.propertyInterest.type} in {lead.propertyInterest.location}</p>
-                              <p><strong>Budget:</strong> {formatCurrency(lead.propertyInterest.budget)}</p>
-                              <p><strong>Requirements:</strong> {lead.propertyInterest.bedrooms}BR, {lead.propertyInterest.bathrooms}BA</p>
+                              <p><strong>Interest:</strong> {lead.propertyInterest.type.join(', ')} in {lead.propertyInterest.location.join(', ')}</p>
+                              <p><strong>Budget:</strong> {formatCurrency(lead.propertyInterest.budget.min)} - {formatCurrency(lead.propertyInterest.budget.max)}</p>
+                              <p><strong>Requirements:</strong> {lead.propertyInterest.bedrooms?.join(', ') || 'Any'}BR, {lead.propertyInterest.bathrooms?.join(', ') || 'Any'}BA</p>
                             </div>
                           </div>
                           

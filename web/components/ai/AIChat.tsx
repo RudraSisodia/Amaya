@@ -167,7 +167,6 @@ export const AIChat: React.FC<AIChatProps> = ({
       <div className="border-t border-gray-200 p-4">
         <form onSubmit={handleSubmit} className="flex space-x-2">
           <Input
-            ref={inputRef}
             value={inputValue}
             onChange={(e) => setInputValue(e.target.value)}
             placeholder={placeholder || t('client.ai.askQuestion')}
